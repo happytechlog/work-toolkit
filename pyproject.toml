@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "work-toolkit"
+version = "0.1.0"
+description = "Small automation tools for everyday work."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "Pillow>=10.0",
+]
+
+[project.scripts]
+work-toolkit = "work_toolkit.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/work_toolkit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
